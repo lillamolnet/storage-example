@@ -10,11 +10,11 @@ It needs one app, one database and one bucket, which is what an account has duri
 
 ### In the web
 
-1. **Apps → New App.** Add the GitHub integration if you haven't, and give it access to your fork. Pick the fork, keep the name or choose your own, and create the app.
-2. **Settings** on the app: set the health check path to `/health`. The new version then only takes traffic once it reaches both the database and the bucket.
+1. **Apps → New App.** Install the lilla molnet GitHub app if you haven't, also if you signed in with GitHub: on GitHub, choose *Only select repositories* and pick your fork. Back on New App, pick the fork, keep the name or choose your own, and create the app.
+2. **The app's Settings tab:** keep the health check on HTTP, set the path to `/health`, and click *Update App Settings*. The new version then only takes traffic once it reaches both the database and the bucket.
 3. **Databases → New Database.** On the database's page, under **Apps**, choose your app and connect it. The app gets `DATABASE_URL`.
-4. **Object Storage → New Bucket.** When it is ready, connect it to your app under **Apps** on its page. The app gets the five variables it reads for storage.
-5. **Environment variables** on the app, optional: add `UPLOAD_PASSWORD` as a secret, so that not everyone who finds the address can upload and delete.
+4. **Object Storage → New Bucket.** Name it, for example, `images`. When it is ready, connect it to your app under **Apps** on its page. The app gets the five variables it reads for storage.
+5. **The app's Environment variables tab**, optional: add `UPLOAD_PASSWORD`, marked as secret, so that not everyone who finds the address can upload and delete. Pick a password you will remember: a secret can't be shown again.
 6. **Deployments → Deploy**, and open the app's address when it is live.
 
 ### From the command line
